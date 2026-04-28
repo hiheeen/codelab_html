@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #111;
+      }
+
+      .site-header {
+        height: 80px;
+        background: #efefef;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 42px;
+        position: relative;
+      }
+
+      .header-logo {
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -3px;
+        line-height: 1;
+      }
+
+      .header-menu {
+        margin-left: 120px;
+        flex: 1;
+        display: flex;
+        align-items: center;
+      }
+
+      .header-nav {
+        display: flex;
+        gap: 44px;
+      }
+
+      .header-nav a {
+        text-decoration: none;
+        color: #111;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .header-right {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .header-toggle {
+        display: none;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .header-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        margin: 4px auto;
+        background: #111;
+      }
+
+      .header-lang {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+      }
+
+      .header-lang a {
+        text-decoration: none;
+        color: #444;
+      }
+
+      .header-lang .active {
+        color: #111;
+        font-weight: 600;
+      }
+
+      .header-lang .divider {
+        color: #888;
+      }
+
+      .header-search {
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .header-search svg {
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: #111;
+        stroke-width: 1.8;
+      }
+
+      .menu-overlay {
+        display: none;
+      }
+
+      @media (max-width: 900px) {
+        .site-header {
+          height: 64px;
+          padding: 0 20px;
+          z-index: 30;
+        }
+
+        .header-logo {
+          font-size: 30px;
+          letter-spacing: -2px;
+        }
+
+        .header-toggle {
+          display: block;
+          z-index: 35;
+        }
+
+        .header-menu {
+          margin-left: 0;
+          position: fixed;
+          top: 64px;
+          left: 0;
+          width: 100%;
+          max-height: calc(100dvh - 64px);
+          overflow-y: auto;
+          background: #efefef;
+          border-top: 1px solid #ddd;
+          padding: 20px 20px 24px;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 16px;
+          transform: translateY(calc(-100% - 64px));
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transition: transform 0.32s ease, opacity 0.22s ease, visibility 0s linear 0.32s;
+          z-index: 40;
+        }
+
+        .site-header.open .header-menu {
+          transform: translateY(0);
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transition: transform 0.32s ease, opacity 0.22s ease;
+        }
+
+        .menu-overlay {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.35);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.28s ease;
+          z-index: 20;
+        }
+
+        .site-header.open + .menu-overlay {
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        .header-nav {
+          width: 100%;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .header-nav a {
+          font-size: 16px;
+        }
+
+        .header-right {
+          margin-left: 0;
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        body.menu-open {
+          overflow: hidden;
+        }
+      }
+    </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-logo">KIA</div>
+    <button class="header-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="header-menu">
+      <nav class="header-nav" aria-label="주 메뉴">
+        <a href="#">Brand</a>
+        <a href="#">Design</a>
+        <a href="#">Vehicle</a>
+        <a href="#">Innovation</a>
+        <a href="#">Newsroom</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="header-lang">
+          <a href="#" class="active">KR</a>
+          <span class="divider">|</span>
+          <a href="#">EN</a>
+        </div>
+        <button class="header-search" aria-label="검색">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="menu-overlay" aria-hidden="true"></div>
+  <main></main>
+  <footer></footer>
+  <script>
+    const header = document.querySelector(".site-header");
+    const menuToggle = document.querySelector(".header-toggle");
+    const menuOverlay = document.querySelector(".menu-overlay");
+
+    const closeMenu = () => {
+      header.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "메뉴 열기");
+      document.body.classList.remove("menu-open");
+    };
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = header.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+      document.body.classList.toggle("menu-open", isOpen);
+    });
+
+    menuOverlay.addEventListener("click", closeMenu);
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+  </script>
+</body>
+</html>

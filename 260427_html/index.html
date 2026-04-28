@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 64px;
+            background-color: #fff;
+            border-bottom: 1px solid #e5e5e5;
+            position: relative;
+        }
+
+        .header-logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            color: #05141f;
+            font-style: italic;
+            text-decoration: none;
+            z-index: 101;
+        }
+
+        /* ── Desktop Nav ── */
+        .header-nav {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            color: #05141f;
+            letter-spacing: 0.02em;
+        }
+
+        .header-nav a:hover {
+            opacity: 0.6;
+        }
+
+        /* ── Desktop Right ── */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            z-index: 101;
+        }
+
+        .header-lang {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #05141f;
+        }
+
+        .header-lang a {
+            text-decoration: none;
+            color: #05141f;
+            font-weight: 500;
+        }
+
+        .header-lang a.active {
+            font-weight: 700;
+        }
+
+        .header-lang .divider {
+            color: #ccc;
+        }
+
+        .header-search {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-search svg {
+            width: 20px;
+            height: 20px;
+            stroke: #05141f;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* ── Mobile Search Button (모바일 전용) ── */
+        .mobile-search-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            align-items: center;
+            z-index: 101;
+        }
+
+        .mobile-search-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: #05141f;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* ── Mobile Search Bar ── */
+        .mobile-search-bar {
+            display: none;
+            position: absolute;
+            top: 64px;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            border-top: 1px solid #e5e5e5;
+            padding: 14px 20px;
+            z-index: 102;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .mobile-search-bar.open {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mobile-search-bar input {
+            flex: 1;
+            border: none;
+            border-bottom: 1px solid #05141f;
+            outline: none;
+            font-size: 15px;
+            padding: 6px 0;
+            color: #05141f;
+            background: transparent;
+        }
+
+        .mobile-search-bar input::placeholder {
+            color: #aaa;
+        }
+
+        .mobile-search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .mobile-search-bar button svg {
+            width: 20px;
+            height: 20px;
+            stroke: #05141f;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* ── Hamburger Button (모바일 전용) ── */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 101;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #05141f;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        /* 열렸을 때 X 모양 */
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ── Mobile Menu Drawer ── */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 64px;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            border-top: 1px solid #e5e5e5;
+            padding: 24px 32px;
+            gap: 0;
+            z-index: 100;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu ul li a {
+            display: block;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #05141f;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-menu ul li:last-child a {
+            border-bottom: none;
+        }
+
+        .mobile-menu ul li a:hover {
+            opacity: 0.6;
+        }
+
+        .mobile-menu-lang {
+            display: flex;
+            gap: 12px;
+            padding-top: 20px;
+            font-size: 13px;
+        }
+
+        .mobile-menu-lang a {
+            text-decoration: none;
+            color: #05141f;
+            font-weight: 500;
+        }
+
+        .mobile-menu-lang a.active {
+            font-weight: 700;
+        }
+
+        .mobile-menu-lang .divider {
+            color: #ccc;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            nav,
+            .header-right {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="header-logo">KIA</a>
+
+        <!-- 데스크탑 네비게이션 -->
+        <nav>
+            <ul class="header-nav">
+                <li><a href="#">Brand</a></li>
+                <li><a href="#">Design</a></li>
+                <li><a href="#">Vehicle</a></li>
+                <li><a href="#">Innovation</a></li>
+                <li><a href="#">Newsroom</a></li>
+            </ul>
+        </nav>
+
+        <!-- 데스크탑 우측 -->
+        <div class="header-right">
+            <div class="header-lang">
+                <a href="#" class="active">KR</a>
+                <span class="divider">|</span>
+                <a href="#">EN</a>
+            </div>
+            <button class="header-search" aria-label="검색">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="16.5" y1="16.5" x2="22" y2="22"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 모바일 햄버거 버튼 -->
+        <button class="hamburger" id="hamburger" aria-label="메뉴 열기">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- 모바일 드로어 메뉴 -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#">Brand</a></li>
+            <li><a href="#">Design</a></li>
+            <li><a href="#">Vehicle</a></li>
+            <li><a href="#">Innovation</a></li>
+            <li><a href="#">Newsroom</a></li>
+        </ul>
+        <div class="mobile-menu-lang">
+            <a href="#" class="active">KR</a>
+            <span class="divider">|</span>
+            <a href="#">EN</a>
+        </div>
+    </div>
+
+    <div></div>
+    <footer></footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
